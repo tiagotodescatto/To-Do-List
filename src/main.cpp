@@ -1,9 +1,9 @@
 #include <iostream>
 #include <limits>
 
-#include "task.hpp"
-#include "taskManager.hpp"
-#include "jsonManager.hpp"
+#include "..\include\task.hpp"
+#include "..\include\taskManager.hpp"
+#include "..\include\jsonManager.hpp"
 
 using std::cerr;
 using std::cin;

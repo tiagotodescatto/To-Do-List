@@ -1,0 +1,10 @@
+^C:\CODING\VS CODE\TO-DO-LIST\BUILD\CMAKEFILES\450D51EC6E6CB2CBFD81B6C058D6416F\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Coding/VS Code/To-do-List" "-BC:/Coding/VS Code/To-do-List/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "C:/Coding/VS Code/To-do-List/build/ToDoList.slnx"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
