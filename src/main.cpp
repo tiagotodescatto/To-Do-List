@@ -1,26 +1,42 @@
 #include <iostream>
 #include <limits>
+
 #include "task.hpp"
 #include "taskManager.hpp"
 #include "jsonManager.hpp"
 
-using namespace std;
+using std::cerr;
+using std::cin;
+using std::cout;
+using std::numeric_limits;
+using std::streamsize;
 
-int main(void){
+int main() {
     TaskManager taskManager;
     Json jsonManager;
 
-    jsonManager.loadTasks((taskManager.getTasks()));
+    const bool canSave = jsonManager.loadTasks(taskManager.getTasks());
+    if (!canSave)
+        cout << "\nWarning: tasks.json could not be read. Changes won't be saved, so the existing file stays intact.\n";
 
-    int option;
+    auto save = [&]() {
+        if (canSave && !jsonManager.saveTasks(taskManager.getTasks()))
+            cerr << "Failed to save tasks!\n";
+    };
 
-    while (true){
-        cout << "Welcome to To-Do-List!\n";
-        cout << "Please, select an action below.\n";
-        cout << "1. Add Task || 2. Edit Task || 3. View Task || 4. Delete Task || 5. Exit\n";
-        cin >> option;
+    cout << "Welcome to To-Do-List!\n";
 
-        if(cin.fail()){
+    while (true) {
+        cout << "\nPlease, select an action below.\n";
+        cout << "1. Add Task || 2. Edit Task || 3. View Tasks || 4. Delete Task || 5. Exit\n";
+        cout << "Option: ";
+
+        int option;
+        if (!(cin >> option)) {
+            // End of input (for example Ctrl+Z): stop instead of looping forever
+            if (cin.eof())
+                return 0;
+
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "\nInvalid option!\n";
@@ -32,12 +48,12 @@ int main(void){
         switch (option) {
             case 1:
                 taskManager.createTask();
-                jsonManager.saveTasks(taskManager.getTasks());
+                save();
                 break;
 
             case 2:
                 taskManager.editTask();
-                jsonManager.saveTasks(taskManager.getTasks());
+                save();
                 break;
 
             case 3:
@@ -46,7 +62,7 @@ int main(void){
 
             case 4:
                 taskManager.deleteTask();
-                jsonManager.saveTasks(taskManager.getTasks());
+                save();
                 break;
 
             case 5:
@@ -58,5 +74,4 @@ int main(void){
                 break;
         }
     }
-    return 0;
 }

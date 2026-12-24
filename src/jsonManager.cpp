@@ -1,74 +1,79 @@
-
 #include "jsonManager.hpp"
 
-#include <iostream>
 #include <fstream>
+#include <iostream>
 #include <nlohmann/json.hpp>
 
-using namespace std;
 using nlohmann::json;
+using std::cerr;
+using std::string;
+using std::vector;
+
+namespace {
+const char* kFileName = "tasks.json";
+}
 
 Json::Json() {}
 
-void Json::loadTasks(vector<Task>& tasks) {
-    ifstream jsonFile("tasks.json");
+bool Json::loadTasks(vector<Task>& tasks) {
+    std::ifstream file(kFileName);
 
-    if (!jsonFile.is_open()) {
-        ofstream newFile("tasks.json");
-
+    if (!file.is_open()) {
+        // First run: create an empty list
+        std::ofstream newFile(kFileName);
         if (!newFile.is_open()) {
             cerr << "Failed to create tasks.json\n";
-            return;
+            return false;
         }
-
         newFile << "[]";
-        newFile.close();
-
-        return;
+        return true;
     }
 
     try {
-        json jsonData = json::parse(jsonFile);
+        json data = json::parse(file);
 
-        if (!jsonData.is_array()) {
+        if (!data.is_array()) {
             cerr << "Invalid JSON structure!\n";
-            return;
+            return false;
         }
 
-        tasks.clear();
-
-        for (const auto& taskData : jsonData) {
+        // Parse into a separate vector first, so a broken file
+        // doesn't leave the in-memory list half-filled
+        vector<Task> loaded;
+        for (const auto& item : data) {
             Task task;
-
-            task.name = taskData.at("name").get<string>();
-            task.description = taskData.at("description").get<string>();
-            task.isCompleted = taskData.at("isCompleted").get<bool>();
-
-            tasks.push_back(task);
+            task.name = item.at("name").get<string>();
+            task.description = item.at("description").get<string>();
+            task.isCompleted = item.at("isCompleted").get<bool>();
+            loaded.push_back(task);
         }
+
+        tasks = loaded;
+        return true;
     }
     catch (const json::exception& e) {
-        cerr << "Error reading JSON: " << e.what() << '\n';
+        cerr << "Error reading tasks.json: " << e.what() << '\n';
+        return false;
     }
 }
 
-void Json::saveTasks(const vector<Task>& tasks) {
-    json jsonTasks = json::array();
+bool Json::saveTasks(const vector<Task>& tasks) const {
+    json array = json::array();
 
     for (const Task& task : tasks) {
-        jsonTasks.push_back({
+        array.push_back({
             {"name", task.name},
             {"description", task.description},
             {"isCompleted", task.isCompleted}
         });
     }
 
-    ofstream jsonFile("tasks.json");
-
-    if (!jsonFile.is_open()) {
+    std::ofstream file(kFileName);
+    if (!file.is_open()) {
         cerr << "Failed to open tasks.json!\n";
-        return;
+        return false;
     }
 
-    jsonFile << jsonTasks.dump(4);
+    file << array.dump(4);
+    return file.good();
 }

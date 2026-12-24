@@ -2,10 +2,8 @@
 
 #include <string>
 
-using namespace std;
-
 struct Task {
-    string name;
-    string description;
+    std::string name;
+    std::string description;
     bool isCompleted = false;
 };

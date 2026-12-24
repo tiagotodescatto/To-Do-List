@@ -2,22 +2,12 @@
 
 #include "task.hpp"
 
-#include <string>
 #include <vector>
-#include <cstddef>
 
-using namespace std;
+class Json {
+public:
+    Json();
 
-class TaskManager {
-    private:
-        vector<Task> tasks;
-        
-    public:
-        void createTask();
-        void editTask();
-        void displayTask();
-        void deleteTask();
-        int stringToNumber(string string);
-        vector<Task>& getTasks();
-        const vector<Task>& getTasks() const;
+    bool loadTasks(std::vector<Task>& tasks);
+    bool saveTasks(const std::vector<Task>& tasks) const;
 };

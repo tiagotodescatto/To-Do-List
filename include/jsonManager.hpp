@@ -3,12 +3,17 @@
 #include "task.hpp"
 
 #include <vector>
-#include <string>
 
-class Json {
+class TaskManager {
 public:
-    Json();
+    void createTask();
+    void editTask();
+    void displayTask() const;
+    void deleteTask();
 
-    void loadTasks(std::vector<Task>& tasks);
-    void saveTasks(const std::vector<Task>& tasks);
+    std::vector<Task>& getTasks();
+    const std::vector<Task>& getTasks() const;
+
+private:
+    std::vector<Task> tasks;
 };
