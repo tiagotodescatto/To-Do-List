@@ -4,6 +4,12 @@
     <ClCompile Include="C:\Coding\VS Code\To-do-List\src\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Coding\VS Code\To-do-List\src\taskManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Coding\VS Code\To-do-List\src\jsonManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\Coding\VS Code\To-do-List\CMakeLists.txt" />
