@@ -95,16 +95,6 @@ The file is created automatically the first time you run the program. Each task 
 
 You can back it up or copy it to another computer. If you edit it by hand, keep the same structure, or the program will report an error and leave the file alone.
 
-## How it works
-
-The code is split into three parts:
-
-- **`TaskManager`** keeps the list of tasks in memory and handles the menu actions: creating, showing, editing, and deleting.
-- **`Json`** reads `tasks.json` when the program starts and writes it back after every change.
-- **`main`** shows the menu, reads the option, and connects the other two parts.
-
-If `tasks.json` cannot be read when the program starts, the list is left empty and saving is turned off for that session. This keeps a broken file from being replaced by an empty list.
-
 ## Known limitations
 
 - Tasks have no due dates, priorities, or categories yet
