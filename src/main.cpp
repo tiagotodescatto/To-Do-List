@@ -21,7 +21,14 @@ void loadTasks(){
     ifstream jsonFile("tasks.json");
 
     if (!jsonFile.is_open()){
-        cerr << "Failed to load file\n";
+        ofstream newFile("tasks.json");
+        if (!newFile.is_open()){
+            cerr << "Failed to create tasks.json\n";
+        }
+
+        newFile << "[]";
+        newFile.close();
+        
         return;
     }
 

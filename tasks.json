@@ -1,14 +1,1 @@
-{
-    "tasks": [
-        {
-            "name": "Study C++",
-            "description": "Practice vectors and structs",
-            "isCompleted": false
-        },
-        {
-            "name": "Learn JSON",
-            "description": "Understand serialization",
-            "isCompleted": true
-        }
-    ]
-}
+[]
