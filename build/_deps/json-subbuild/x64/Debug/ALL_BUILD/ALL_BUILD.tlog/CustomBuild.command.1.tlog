@@ -1,0 +1,10 @@
+^C:\CODING\VS CODE\TO-DO-LIST\BUILD\_DEPS\JSON-SUBBUILD\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Coding/VS Code/To-do-List/build/_deps/json-subbuild" "-BC:/Coding/VS Code/To-do-List/build/_deps/json-subbuild" --check-stamp-file "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

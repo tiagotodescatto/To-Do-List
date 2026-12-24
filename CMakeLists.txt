@@ -10,15 +10,18 @@ add_executable(${PROJECT_NAME}
     src/main.cpp
 )
 
+include(FetchContent)
 
-# include(FetchContent)
-#
-# FetchContent_Declare(
-#       header
-#       GIT_REPOSITORY https://github.com
-#       GIT_TAG x.y.z
-# )
-#
-#FetchContent_MakeAvailable()
-#
-#target_link_libraries(${PROJECT_NAME} PRIVATE header::header)
+FetchContent_Declare(
+    json
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+)
+FetchContent_MakeAvailable(json)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE nlohmann_json::nlohmann_json)
+
+configure_file(
+    "${CMAKE_SOURCE_DIR}/tasks.json"
+    "${CMAKE_BINARY_DIR}/tasks.json"
+    COPYONLY
+)

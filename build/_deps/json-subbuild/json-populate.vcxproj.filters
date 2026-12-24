@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\987564e7bb2f209332c6b948be4a36ec\json-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\987564e7bb2f209332c6b948be4a36ec\json-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\987564e7bb2f209332c6b948be4a36ec\json-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\987564e7bb2f209332c6b948be4a36ec\json-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\987564e7bb2f209332c6b948be4a36ec\json-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\987564e7bb2f209332c6b948be4a36ec\json-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\987564e7bb2f209332c6b948be4a36ec\json-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\987564e7bb2f209332c6b948be4a36ec\json-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\b6ce95d6073404d242bcfa6a54f6ba02\json-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\84c69431e1a407d9edca9abc7d09b407\json-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Coding\VS Code\To-do-List\build\_deps\json-subbuild\CMakeFiles\json-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{356EFE5A-2480-31FD-B386-B23E47D38362}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

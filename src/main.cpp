@@ -2,7 +2,11 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <fstream>
+#include <sstream>
+#include <nlohmann/json.hpp>
 
+using nlohmann::json;
 using namespace std;
 
 struct Task {
@@ -12,6 +16,65 @@ struct Task {
 };
 
 vector<Task> tasks = {}; // Initializes empty tasks vector
+
+void loadTasks(){
+    ifstream jsonFile("tasks.json");
+
+    if (!jsonFile.is_open()){
+        cerr << "Failed to load file\n";
+        return;
+    }
+
+    try {
+        json jsonData = json::parse(jsonFile);
+
+        if (!jsonData.contains("tasks") || !jsonData["tasks"].is_array()){
+            cerr << "Invalid JSON structure!\n";
+            return;
+        }
+
+        for (const auto& taskData : jsonData["tasks"]){
+            Task task;
+
+            task.name = taskData.at("name").get<string>();
+            task.description = taskData.at("description").get<string>();
+            task.isCompleted = taskData.at("isCompleted").get<bool>();
+
+            tasks.emplace_back(task);
+        }
+    }
+    catch(const json::exception& e){
+        cerr << "Error reading JSON: " << e.what() << "\n";
+        return;
+    }
+
+    return;
+}
+
+void saveTasks(){
+    json jsonTasks = json::array(); // empty json array
+
+    for (const Task& task : tasks){ // adds a new object in the array for each new task
+        jsonTasks.push_back({
+            {"name", task.name},
+            {"description", task.description},
+            {"isCompleted", task.isCompleted}
+        });
+    }
+
+    // Opens file for writing
+    ofstream jsonFile("tasks.json");
+
+    if (!jsonFile.is_open()){
+        cerr << "Failed to open tasks.json!\n";
+        return;
+    }
+
+    // dump(4) formats the JSON using 4 spaces of identation
+    jsonFile << jsonTasks.dump(4);
+
+    jsonFile.close();
+}
 
 int stringToNumber(string string){
     int number; 
@@ -43,6 +106,7 @@ void createTask(){
     newTask.isCompleted = false;
 
     tasks.emplace_back(newTask); // Preferable to push_back(), as the task is a struct and not a simple element
+    saveTasks();
 
     return;
 }
@@ -79,12 +143,14 @@ void editTask(){
             cout << "Write a new name for your task\n";
             getline(cin, newName);
             tasks[numberSelectedTask - 1].name = newName;
+            saveTasks();
             break;
 
         case 2:
             cout << "Write a new name for your task\n";
             getline(cin, newDescription);
             tasks[numberSelectedTask - 1].description = newDescription;
+            saveTasks();
             break;
 
         case 3:
@@ -96,10 +162,12 @@ void editTask(){
             switch (numberSelectedStatus) {
                 case 1:
                     tasks[numberSelectedTask - 1].isCompleted = true;
+                    saveTasks();
                     break;
 
                 case 2:
                     tasks[numberSelectedTask - 1].isCompleted = false;
+                    saveTasks();
                     break;
 
                 default:
@@ -135,7 +203,7 @@ void displayTask(){
         if (tasks[numberSelectedTask - 1].isCompleted == true) cout << "Task's status: complete\n";
         else cout << "Task's status: incomplete\n";
     }
-    
+
     else{
         cerr << "There is no task with this index!\n";
         return;
@@ -175,6 +243,7 @@ void deleteTask(){
     switch (numberAreYouSure) {
         case 1:
             tasks.erase(tasks.begin() + (numberSelectedTask - 1));
+            saveTasks();
             break;
 
         case 2:
@@ -187,6 +256,8 @@ void deleteTask(){
 int main(void){
     string answer;
     int numberAnswer;
+
+    loadTasks();
 
     while (true){
         cout << "Welcome to To-Do-List!\n";

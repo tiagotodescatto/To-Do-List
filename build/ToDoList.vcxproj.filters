@@ -9,6 +9,9 @@
     <CustomBuild Include="C:\Coding\VS Code\To-do-List\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
+    <Natvis Include="C:\Coding\VS Code\To-do-List\build\_deps\json-src\nlohmann_json.natvis" />
+  </ItemGroup>
+  <ItemGroup>
     <Filter Include="Source Files">
       <UniqueIdentifier>{9912EA39-1965-35A8-8DB2-709DDE81B4A2}</UniqueIdentifier>
     </Filter>

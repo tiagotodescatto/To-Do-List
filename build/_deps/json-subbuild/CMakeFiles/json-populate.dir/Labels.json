@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/json-populate"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/84c69431e1a407d9edca9abc7d09b407/json-populate.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/b6ce95d6073404d242bcfa6a54f6ba02/json-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/987564e7bb2f209332c6b948be4a36ec/json-populate-build.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/987564e7bb2f209332c6b948be4a36ec/json-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/987564e7bb2f209332c6b948be4a36ec/json-populate-download.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/987564e7bb2f209332c6b948be4a36ec/json-populate-install.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/987564e7bb2f209332c6b948be4a36ec/json-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/987564e7bb2f209332c6b948be4a36ec/json-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/987564e7bb2f209332c6b948be4a36ec/json-populate-test.rule"
+		},
+		{
+			"file" : "C:/Coding/VS Code/To-do-List/build/_deps/json-subbuild/CMakeFiles/987564e7bb2f209332c6b948be4a36ec/json-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"json-populate"
+		],
+		"name" : "json-populate"
+	}
+}
