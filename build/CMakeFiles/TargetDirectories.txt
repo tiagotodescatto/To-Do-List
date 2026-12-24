@@ -1,0 +1,3 @@
+C:/Coding/VS Code/To-do-List/build/CMakeFiles/ToDoList.dir
+C:/Coding/VS Code/To-do-List/build/CMakeFiles/ALL_BUILD.dir
+C:/Coding/VS Code/To-do-List/build/CMakeFiles/ZERO_CHECK.dir
